@@ -1,0 +1,1 @@
+For this lab we had to configure SNMP services on FW, WEB, and AD. I started by enabling SNMP services via pFSense. 
