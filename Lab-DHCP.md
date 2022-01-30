@@ -1,0 +1,3 @@
+For the DHCP lab I used PFSense to configure my dynamic host configuration protocol. This was straight forward as I followed this documentation: https://docs.netgate.com/pfsense/en/latest/services/dhcp/ipv4.html 
+
+I went to the top right hot dog bars and clicked DHCP Services. I then added my DNS record address as the active directory box IP because that is where the records are running. ip: 10.0.5.5 for DNS. I also clicked the Enable DHCP Connection box at the top of the page. To ensure this was configured properly I connected Workstation via DHCP in the adapter settings and it was able to connect with no issues. 
