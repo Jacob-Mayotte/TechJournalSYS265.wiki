@@ -12,4 +12,23 @@ I had to create webmin.yml. A script including:
 
 I then ran the playbook with ansible-playbook -i inventory.txt roles/webmin.yml This was successful as the tasks that were supposed to be skipped, were skipping and the tasks that needed to be configured worked properly.
 
-![image](https://user-images.githubusercontent.com/71035380/156501041-41511be9-33e8-4d88-ad22-9487f9fe1ba8.png)
+Next was to configure OpenSSH on mgmt with powershell. I ran these commands to do so:
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+
+Then I set powershell to the default shell for ssh. I ran these commands to do so. 
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+I was then able to ssh into mgmt01 from controller. 
+
+Few steps that were direct to deliverables. 
+Next was to configure chocolatey so I could install windows packages via ansible. I first had to create a new playbook named windows_software.yml. This is a playbook using built in ansible functionality as opposed to a download role. The playbook was configured like so: 
+![image](https://user-images.githubusercontent.com/71035380/156502076-9e56ab3f-1105-471b-8331-7f9325f7fae6.png)
+
+Used this screenshot because I altered my windows config file so when I catted it - it wasnt not representative. 
+I then ran ansible-playnook -i inventory.txt roles/windows_software.yml -u jacob.mayotte-adm@jacob.local --ask-pass
+
+I was able to install notepad++ by changing the file like so: 
+![image](https://user-images.githubusercontent.com/71035380/156502248-b4620d6e-fd71-4acb-bdd7-3aca83b7666b.png)
+Followed by ansible-playnook -i inventory.txt roles/windows_software.yml -u jacob.mayotte-adm@jacob.local --ask-pass
